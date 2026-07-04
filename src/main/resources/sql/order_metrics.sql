@@ -102,11 +102,15 @@ SELECT
   SUM(amount) AS gmv
 FROM TABLE(
   TUMBLE(
-    TABLE paid_orders,
+    TABLE payments_raw,
     DESCRIPTOR(event_time),
     INTERVAL '1' MINUTE
   )
-)
+) AS p
+INNER JOIN orders_raw AS o
+  ON o.order_id = p.order_id
+WHERE o.status = 'CREATED'
+  AND p.pay_status = 'SUCCESS'
 GROUP BY window_start, window_end;
 
 INSERT INTO user_pay_amount_sink

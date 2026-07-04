@@ -7,4 +7,4 @@ SELECT * FROM ads_user_pay_amount ORDER BY user_id;
 SQL
 
 echo "Kafka audit topic sample:"
-docker exec -i flink-bda-redpanda rpk topic consume paid_order_audit --num 5 || true
+docker exec -i flink-bda-redpanda rpk topic consume paid_order_audit --num 2 || true
